@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="index.css">
+  <title>HOLDDER — Checkout Seguro</title>
+  <style>
+    body { background: #eef1f4; }
+    .ck-top { background: #fff; border-bottom: 1px solid var(--cinza-borda); }
+    .ck-top__inner { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 14px 24px; }
+    .ck-top__voltar { font-size: 13px; color: var(--azul); font-weight: 600; }
+    .ck-top__logo { font-size: 22px; font-weight: 800; letter-spacing: 1px; color: var(--azul-escuro); text-align: center; }
+    .ck-top__ssl { justify-self: end; background: #f1f5f9; border: 1px solid var(--cinza-borda); border-radius: 999px; padding: 6px 14px; font-size: 12px; font-weight: 600; color: #334155; }
+
+    .ck-progresso { background: #f7f8f8; border-bottom: 1px solid var(--cinza-borda); }
+    .ck-progresso__inner { display: flex; align-items: center; justify-content: center; gap: 16px; padding: 12px 24px; flex-wrap: wrap; font-size: 13px; font-weight: 600; color: #334155; }
+    .ck-etapa { display: inline-flex; align-items: center; gap: 6px; }
+    .ck-etapa--ok { color: #334155; }
+    .ck-etapa--atual { background: #e6f4f6; color: #004b59; padding: 5px 14px; border-radius: 999px; }
+    .ck-trace { width: 30px; height: 1px; background: #cbd5e1; }
+
+    .ck-main { display: grid; grid-template-columns: 7fr 5fr; gap: 26px; align-items: start; padding: 26px 0 40px; }
+    .ck-col { display: flex; flex-direction: column; gap: 22px; }
+    .ck-urgencia { background: #e6f4f6; color: #004b59; border-radius: 12px; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 13.5px; }
+    .ck-urgencia strong { font-variant-numeric: tabular-nums; }
+
+    .ck-card { background: #fff; border: 1px solid var(--cinza-borda); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 16px; }
+    .ck-card__topo { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .ck-num { width: 30px; height: 30px; border-radius: 50%; background: var(--azul-escuro); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; }
+    .ck-card h2 { font-size: 19px; margin: 0; color: #0f172a; display: flex; align-items: center; gap: 10px; }
+    .ck-card__hint { font-size: 12.5px; color: var(--cinza-texto); }
+    .ck-hint-verde { font-size: 12.5px; color: var(--verde); font-weight: 600; }
+
+    .ck-social { background: #f7f8f8; border: 1px solid var(--cinza-borda); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .ck-social__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .ck-social__btn { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 11px; border: 1px solid var(--cinza-borda); border-radius: 999px; background: #fff; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+    .ck-social__btn:hover { border-color: var(--azul); }
+    .ck-social__btn.sel { border: 2px solid var(--azul); background: #eef6ff; }
+    .ck-divisor { display: flex; align-items: center; gap: 12px; color: var(--cinza-texto); font-size: 12.5px; text-align: center; }
+    .ck-divisor span { flex: 1; height: 1px; background: var(--cinza-borda); }
+
+    .ck-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .ck-field { display: flex; flex-direction: column; gap: 6px; }
+    .ck-field--full { grid-column: 1 / -1; }
+    .ck-field label { font-size: 12.5px; font-weight: 600; color: var(--cinza-texto); }
+    .ck-field input, .ck-field select { padding: 11px 14px; border: 1px solid var(--cinza-borda); border-radius: 10px; font-size: 14px; background: #f7f8f8; color: #0f172a; }
+    .ck-field input:focus, .ck-field select:focus { outline: none; border-color: var(--azul); background: #fff; }
+    .ck-cep-linha { display: flex; gap: 8px; }
+    .ck-cep-linha input { flex: 1; }
+    .ck-btn-soft { padding: 0 16px; border: 1px solid var(--cinza-borda); border-radius: 10px; background: #fff; font-weight: 600; cursor: pointer; }
+    .ck-btn-soft:hover { border-color: var(--azul); }
+
+    .ck-entrega { display: flex; flex-direction: column; gap: 10px; }
+    .ck-entrega__opt { width: 100%; text-align: left; padding: 14px 16px; border: 1px solid var(--cinza-borda); border-radius: 14px; background: #fff; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; }
+    .ck-entrega__opt strong { display: block; font-size: 14px; color: #0f172a; }
+    .ck-entrega__opt small { color: var(--cinza-texto); font-size: 12.5px; }
+    .ck-entrega__opt.sel { border: 2px solid var(--azul-escuro); background: #f1f5f9; }
+    .ck-entrega__preco { color: var(--verde); font-weight: 700; }
+
+    .ck-pagto { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .ck-tab { padding: 14px 10px; border: 1px solid var(--cinza-borda); border-radius: 14px; background: #fff; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; cursor: pointer; text-align: center; }
+    .ck-tab.sel { border: 2px solid var(--azul); background: #e6f4f6; color: var(--azul); }
+    .ck-painel { border: 1px solid var(--cinza-borda); border-radius: 14px; background: #f7f8f8; padding: 18px; }
+    .ck-pix { display: flex; align-items: center; gap: 18px; }
+    .ck-qr { width: 96px; height: 96px; border-radius: 12px; background: repeating-conic-gradient(#0a1930 0 25%, #fff 0 50%) 0/14px 14px; border: 4px solid #0a1930; flex-shrink: 0; }
+
+    .ck-upsell { background: #fff; border: 2px solid #dbe3ea; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 14px; }
+    .ck-upsell__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .ck-upsell__card { border: 1px solid var(--cinza-borda); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 8px; background: #fff; }
+    .ck-upsell__card img { height: 70px; object-fit: contain; }
+    .ck-upsell__card h4 { font-size: 13.5px; margin: 0; color: #0f172a; }
+    .ck-upsell__card .de { font-size: 12px; color: var(--cinza-texto); text-decoration: line-through; }
+    .ck-upsell__base { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .ck-upsell__preco { font-weight: 800; color: #0f172a; }
+    .ck-add { background: var(--azul-escuro); color: #fff; border: none; border-radius: 999px; padding: 8px 14px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .ck-add.on { background: var(--verde); }
+
+    .ck-resumo { position: sticky; top: 90px; background: #fff; border: 1px solid var(--cinza-borda); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 16px; box-shadow: var(--sombra); }
+    .ck-resumo__item { display: flex; gap: 12px; align-items: center; padding: 12px; border: 1px solid var(--cinza-borda); border-radius: 12px; background: #f7f8f8; }
+    .ck-resumo__item img { width: 60px; height: 60px; object-fit: contain; border-radius: 10px; background: #fff; padding: 4px; flex-shrink: 0; }
+    .ck-resumo__item h4 { font-size: 13.5px; margin: 0 0 6px; color: #0f172a; }
+    .ck-resumo__linha { display: flex; align-items: center; justify-content: space-between; }
+    .ck-qtd { display: inline-flex; align-items: center; border: 1px solid var(--cinza-borda); border-radius: 999px; background: #fff; padding: 2px; }
+    .ck-qtd button { width: 26px; height: 26px; border: none; background: none; border-radius: 50%; font-size: 16px; cursor: pointer; color: #0f172a; }
+    .ck-qtd button:hover { background: #eef2f7; }
+    .ck-qtd span { min-width: 26px; text-align: center; font-weight: 700; }
+
+    .ck-bump { display: flex; gap: 12px; align-items: flex-start; padding: 14px; border: 1px solid #fed7aa; border-radius: 12px; background: #fff7ed; cursor: pointer; }
+    .ck-bump input { margin-top: 4px; }
+    .ck-bump h4 { margin: 6px 0 4px; font-size: 13.5px; color: #0f172a; }
+    .ck-bump p { margin: 0; font-size: 12.5px; color: var(--cinza-texto); }
+    .ck-pill { background: var(--laranja); color: #fff; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+
+    .ck-cupom { display: flex; gap: 8px; }
+    .ck-cupom input { flex: 1; padding: 11px 14px; border: 1px solid var(--cinza-borda); border-radius: 10px; font-size: 13.5px; }
+
+    .ck-totais { border-top: 1px solid var(--cinza-borda); padding-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .ck-totais__row { display: flex; justify-content: space-between; font-size: 14px; color: var(--cinza-texto); }
+    .ck-totais__final { border-top: 1px solid var(--cinza-borda); margin-top: 4px; padding-top: 14px; display: flex; justify-content: space-between; align-items: baseline; }
+    .ck-total-label { font-size: 15px; font-weight: 700; color: #0f172a; }
+    .ck-total-valor { font-size: 26px; font-weight: 800; color: #0f172a; }
+    .ck-checkout { width: 100%; justify-content: center; border-radius: 12px; font-size: 15px; }
+    .ck-trust { background: #f7f8f8; border: 1px solid var(--cinza-borda); border-radius: 14px; padding: 14px; font-size: 12.5px; color: var(--cinza-texto); display: flex; flex-direction: column; gap: 10px; }
+    .ck-trust p { margin: 0; }
+    .ck-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+    .ck-chip { border: 1px solid var(--cinza-borda); border-radius: 6px; padding: 3px 8px; font-size: 10.5px; font-weight: 600; color: #334155; }
+
+    .ck-footer { background: #fff; border-top: 1px solid var(--cinza-borda); margin-top: 30px; }
+    .ck-footer__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 24px; padding: 36px 0; }
+    .ck-footer h4 { font-size: 14px; margin: 0 0 10px; color: #0f172a; }
+    .ck-footer a { display: block; font-size: 13px; color: var(--cinza-texto); padding: 4px 0; }
+    .ck-footer a:hover { color: var(--azul); }
+    .ck-footer p { margin: 4px 0; font-size: 13px; color: var(--cinza-texto); }
+    .ck-footer__logo { font-size: 22px; font-weight: 800; color: var(--azul-escuro); margin: 0 0 10px; }
+    .ck-footer__base { border-top: 1px solid var(--cinza-borda); padding: 16px 0; font-size: 12px; color: #64748b; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+    .ck-msg-inline { margin: 0; text-align: center; }
+
+    .ck-chat { position: fixed; bottom: 24px; right: 24px; z-index: 300; }
+    .ck-chat__btn { display: inline-flex; align-items: center; gap: 8px; background: var(--azul-escuro); color: #fff; border: none; border-radius: 999px; padding: 12px 20px; font-weight: 700; font-size: 14px; cursor: pointer; box-shadow: 0 12px 30px rgba(10,25,48,.35); }
+    .ck-chat__btn:hover { background: #061225; }
+    .ck-chat__box { position: absolute; bottom: 60px; right: 0; width: 300px; background: #fff; border: 1px solid var(--cinza-borda); border-radius: 14px; padding: 18px; box-shadow: var(--sombra); font-size: 13px; }
+
+    @media (max-width: 1024px) {
+      .ck-main { grid-template-columns: 1fr; }
+      .ck-resumo { position: static; }
+      .ck-footer__grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .ck-grid, .ck-social__grid, .ck-pagto, .ck-upsell__grid { grid-template-columns: 1fr; }
+      .ck-pix { flex-direction: column; text-align: center; }
+      .ck-top__inner { grid-template-columns: 1fr auto; }
+      .ck-top__logo { grid-column: 1 / -1; order: -1; margin-bottom: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ck-top">
+    <div class="ck-top__inner">
+      <a href="produto.html" class="ck-top__voltar">← Voltar ao produto</a>
+      <a href="index.html" class="ck-top__logo">HOLDDER</a>
+      <span class="ck-top__ssl">🔒 Checkout Seguro SSL</span>
+    </div>
+  </div>
+
+  <div class="ck-progresso">
+    <div class="ck-progresso__inner">
+      <span class="ck-etapa ck-etapa--ok">✅ 1. Identificação</span>
+      <span class="ck-trace"></span>
+      <span class="ck-etapa ck-etapa--ok">✅ 2. Entrega</span>
+      <span class="ck-trace"></span>
+      <span class="ck-etapa ck-etapa--atual">💳 3. Pagamento</span>
+    </div>
+  </div>
+
+  <main class="container">
+    <div class="ck-main">
+
+      <div class="ck-col">
+        <div class="ck-urgencia">
+          <span>⏱️ Estoque reservado por <strong id="ck-timer">14:48</strong> · Envio imediato com Nota Fiscal</span>
+          <span>🛡️ 30 dias de devolução grátis</span>
+        </div>
+
+        <section class="ck-card">
+          <div class="ck-card__topo">
+            <h2><span class="ck-num">1</span> Dados pessoais</h2>
+            <span class="ck-card__hint">Para envio da Nota Fiscal</span>
+          </div>
+
+          <div class="ck-social">
+            <div class="ck-card__topo">
+              <span class="ck-card__hint" style="font-weight:600;color:#0f172a">Preenchimento rápido em 1 clique</span>
+              <span id="social-status" class="ck-hint-verde" hidden>✅ Dados preenchidos via conta conectada</span>
+            </div>
+            <div class="ck-social__grid">
+              <button type="button" class="ck-social__btn" onclick="preencherSocial('Google')">👤 Continuar com Google</button>
+              <button type="button" class="ck-social__btn" onclick="preencherSocial('Apple')"> Continuar com Apple</button>
+            </div>
+          </div>
+
+          <div class="ck-divisor"><span></span> ou confirme seus dados <span></span></div>
+
+          <div class="ck-grid">
+            <div class="ck-field ck-field--full">
+              <label for="ck-email">E-mail para acompanhar o pedido</label>
+              <input id="ck-email" type="email" value="mariana.silva@email.com.br" placeholder="seu@email.com.br">
+            </div>
+            <div class="ck-field ck-field--full">
+              <label for="ck-nome">Nome completo</label>
+              <input id="ck-nome" type="text" value="Mariana Ribeiro da Silva" placeholder="Nome como consta no documento">
+            </div>
+            <div class="ck-field">
+              <label for="ck-cpf">CPF</label>
+              <input id="ck-cpf" type="text" value="384.910.228-40" placeholder="000.000.000-00">
+            </div>
+            <div class="ck-field">
+              <label for="ck-fone">Celular / WhatsApp</label>
+              <input id="ck-fone" type="tel" value="(11) 98421-3390" placeholder="(11) 99999-9999">
+            </div>
+          </div>
+        </section>
+
+        <section class="ck-card">
+          <div class="ck-card__topo">
+            <h2><span class="ck-num">2</span> Endereço e entrega</h2>
+            <span class="ck-hint-verde">Frete grátis disponível</span>
+          </div>
+
+          <div class="ck-grid">
+            <div class="ck-field">
+              <label for="ck-cep">CEP</label>
+              <div class="ck-cep-linha">
+                <input id="ck-cep" type="text" value="01310-100" maxlength="9">
+                <button type="button" class="ck-btn-soft" onclick="buscarCep()">Buscar</button>
+              </div>
+            </div>
+            <div class="ck-field">
+              <label for="ck-rua">Endereço</label>
+              <input id="ck-rua" type="text" value="Avenida Paulista">
+            </div>
+            <div class="ck-field">
+              <label for="ck-numero">Número</label>
+              <input id="ck-numero" type="text" value="1374">
+            </div>
+            <div class="ck-field">
+              <label for="ck-comp">Complemento</label>
+              <input id="ck-comp" type="text" value="Apto 82 · Bloco B">
+            </div>
+            <div class="ck-field">
+              <label for="ck-cidade">Cidade / UF</label>
+              <input id="ck-cidade" type="text" value="São Paulo, SP">
+            </div>
+          </div>
+
+          <div class="ck-entrega">
+            <span class="ck-card__hint" style="font-weight:600;color:#0f172a">Escolha a modalidade de envio</span>
+            <button type="button" class="ck-entrega__opt sel" onclick="escolherEnvio(this, 0)">
+              <span><strong>📦 Entrega Expressa · Chega amanhã</strong><small>Transportadora segurada · Rastreio em tempo real</small></span>
+              <span class="ck-entrega__preco">Grátis</span>
+            </button>
+            <button type="button" class="ck-entrega__opt" onclick="escolherEnvio(this, 0)">
+              <span><strong>🏬 Retire na loja em 2 horas</strong><small>Unidade Av. Paulista, 1374 · Retirada no balcão</small></span>
+              <span class="ck-entrega__preco">Grátis</span>
+            </button>
+            <button type="button" class="ck-entrega__opt" onclick="escolherEnvio(this, 19.9)">
+              <span><strong>📅 Entrega Agendada (manhã ou tarde)</strong><small>Escolha a janela exata de recebimento</small></span>
+              <span>R$ 19,90</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="ck-card">
+          <div class="ck-card__topo">
+            <h2><span class="ck-num">3</span> Forma de pagamento</h2>
+            <span class="ck-pill">Pix com 10% OFF imediato</span>
+          </div>
+
+          <div class="ck-pagto">
+            <button type="button" class="ck-tab sel" onclick="trocarPagamento('pix', this)">🔳 Pix (10% OFF)</button>
+            <button type="button" class="ck-tab" onclick="trocarPagamento('cartao', this)">💳 Cartão até 10x</button>
+            <button type="button" class="ck-tab" onclick="trocarPagamento('carteira', this)">👛 Carteira Digital</button>
+            <button type="button" class="ck-tab" onclick="trocarPagamento('boleto', this)">🧾 Boleto</button>
+          </div>
+
+          <div id="painel-pix" class="ck-painel">
+            <div class="ck-pix">
+              <div class="ck-qr"></div>
+              <div>
+                <strong style="color:#0f172a">Aprovação em segundos e envio prioritário</strong>
+                <p style="margin:8px 0 0;font-size:13px;color:var(--cinza-texto)">Ao finalizar, geramos o QR Code e o código Pix Copia e Cola. Você economiza <strong id="pix-economia">R$ 299,80</strong> pagando à vista.</p>
+              </div>
+            </div>
+          </div>
+
+          <div id="painel-cartao" class="ck-painel" hidden>
+            <div class="ck-grid">
+              <div class="ck-field ck-field--full"><label>Número do cartão</label><input type="text" placeholder="0000 0000 0000 0000"></div>
+              <div class="ck-field ck-field--full"><label>Nome impresso no cartão</label><input type="text" placeholder="MARIANA R SILVA"></div>
+              <div class="ck-field"><label>Validade</label><input type="text" placeholder="MM/AA"></div>
+              <div class="ck-field"><label>CVV</label><input type="text" placeholder="123" maxlength="4"></div>
+              <div class="ck-field ck-field--full">
+                <label>Parcelamento</label>
+                <select id="ck-parcelas" onchange="recalcular()">
+                  <option value="10">10x de R$ 299,88 sem juros</option>
+                  <option value="6">6x de R$ 499,80 sem juros</option>
+                  <option value="3">3x de R$ 999,60 sem juros</option>
+                  <option value="1">1x de R$ 2.998,80</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div id="painel-carteira" class="ck-painel" hidden>
+            <p style="margin:0 0 12px;font-size:13px;color:var(--cinza-texto)">Escolha sua carteira digital para pagar em 1 clique (aprovação instantânea).</p>
+            <div class="ck-social__grid">
+              <button type="button" class="ck-social__btn" onclick="escolherCarteira(this)">💳 Google Pay</button>
+              <button type="button" class="ck-social__btn" onclick="escolherCarteira(this)"> Apple Pay</button>
+              <button type="button" class="ck-social__btn" onclick="escolherCarteira(this)">👛 Mercado Pago</button>
+              <button type="button" class="ck-social__btn" onclick="escolherCarteira(this)">⚡ PicPay</button>
+            </div>
+          </div>
+
+          <div id="painel-boleto" class="ck-painel" hidden>
+            <p style="margin:0;font-size:13px;color:var(--cinza-texto)">🧾 O boleto vence em 2 dias úteis. A compensação bancária ocorre em até 24 horas úteis após o pagamento.</p>
+          </div>
+        </section>
+
+        <section class="ck-upsell">
+          <div class="ck-card__topo">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+              <span class="ck-pill">⚡ Oferta especial no seu pedido</span>
+              <h2 style="font-size:18px;margin:0;color:#0f172a">Leve junto com desconto exclusivo</h2>
+            </div>
+            <span class="ck-hint-verde">Frete grátis no mesmo envio</span>
+          </div>
+          <div class="ck-upsell__grid">
+            <div class="ck-upsell__card">
+              <span class="ck-pill" style="align-self:flex-start">-21% OFF</span>
+              <img src="imagens/image_11.png" alt="Soundbar" onerror="this.style.visibility='hidden'">
+              <span class="de">R$ 1.399,00</span>
+              <h4>Soundbar Dolby Atmos 320W</h4>
+              <div class="ck-upsell__base">
+                <span class="ck-upsell__preco">R$ 1.099,00</span>
+                <button type="button" class="ck-add" onclick="toggleUpsell('soundbar', 1099, this)">+ Adicionar</button>
+              </div>
+            </div>
+            <div class="ck-upsell__card">
+              <span class="ck-pill" style="align-self:flex-start">-21% OFF</span>
+              <img src="imagens/image_4.png" alt="Headphone" onerror="this.style.visibility='hidden'">
+              <span class="de">R$ 699,00</span>
+              <h4>Headphone Studio ANC 45h</h4>
+              <div class="ck-upsell__base">
+                <span class="ck-upsell__preco">R$ 549,00</span>
+                <button type="button" class="ck-add" onclick="toggleUpsell('headphone', 549, this)">+ Adicionar</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="ck-resumo">
+        <div class="ck-card__topo">
+          <h2 style="font-size:19px;margin:0;color:#0f172a">Resumo do pedido</h2>
+          <span class="ck-card__hint">1 item principal</span>
+        </div>
+
+        <div class="ck-resumo__item">
+          <img src="imagens/image_1.png" alt="Produto" onerror="this.style.visibility='hidden'">
+          <div style="flex:1;min-width:0">
+            <h4 id="ck-item-nome">Smart TV QLED 55" 4K UHD 120Hz</h4>
+            <div class="ck-resumo__linha">
+              <div class="ck-qtd">
+                <button type="button" onclick="mudarQtd(-1)">−</button>
+                <span id="ck-qtd">1</span>
+                <button type="button" onclick="mudarQtd(1)">+</button>
+              </div>
+              <span id="ck-item-preco" style="font-weight:800;color:#0f172a">R$ 2.699,00</span>
+            </div>
+          </div>
+        </div>
+
+        <label class="ck-bump" for="ck-bump">
+          <input id="ck-bump" type="checkbox" onchange="recalcular()">
+          <div style="flex:1">
+            <div class="ck-resumo__linha">
+              <span class="ck-pill">Oferta exclusiva no checkout</span>
+              <strong style="color:var(--laranja)">+ R$ 129,00</strong>
+            </div>
+            <h4>Suporte Articulado de Parede + Cabo HDMI 2.1 8K</h4>
+            <p>Aproveite 120Hz no PS5 e instale na parede no mesmo dia.</p>
+          </div>
+        </label>
+
+        <div>
+          <div class="ck-cupom">
+            <input id="ck-cupom" type="text" placeholder="Cupom de desconto (ex: HOLDDER50)">
+            <button type="button" class="ck-btn-soft" onclick="aplicarCupom()">Aplicar</button>
+          </div>
+          <p id="ck-cupom-msg" class="ck-hint-verde" style="margin:8px 0 0" hidden>✅ Cupom HOLDDER50 aplicado (- R$ 50,00)</p>
+        </div>
+
+        <div class="ck-totais">
+          <div class="ck-totais__row"><span>Subtotal</span><span id="ck-subtotal">R$ 2.699,00</span></div>
+          <div class="ck-totais__row" id="ck-upsell-row" hidden><span>Adicionais (upsell)</span><span id="ck-upsell-total" style="color:var(--laranja)">+ R$ 0,00</span></div>
+          <div class="ck-totais__row"><span>Frete</span><span id="ck-frete" style="color:var(--verde)">Grátis</span></div>
+          <div class="ck-totais__row" id="ck-cupom-row" hidden><span>Cupom HOLDDER50</span><span style="color:var(--verde)">- R$ 50,00</span></div>
+          <div class="ck-totais__final">
+            <div>
+              <p id="ck-total-label" class="ck-total-label">Total no Pix</p>
+              <p style="margin:2px 0 0;font-size:12.5px;color:var(--cinza-texto)">Economia de R$ 900,00</p>
+            </div>
+            <span id="ck-total" class="ck-total-valor">R$ 2.699,00</span>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn--escuro ck-checkout" onclick="finalizarPedido()">🔒 <span id="ck-btn-texto">Finalizar pedido no Pix · R$ 2.699,00</span></button>
+        <p id="ck-msg" class="ck-hint-verde ck-msg-inline" hidden>✅ Pedido confirmado! Você receberá os detalhes por e-mail.</p>
+
+        <div class="ck-trust">
+          <p>🛡️ <strong>Compra Garantida HOLDDER:</strong> entrega segurada, Nota Fiscal e 12 meses de garantia oficial.</p>
+          <div class="ck-chips">
+            <span class="ck-chip">Pix</span><span class="ck-chip">Visa</span><span class="ck-chip">Mastercard</span>
+            <span class="ck-chip">Elo</span><span class="ck-chip">SSL 256-bit</span>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <footer class="ck-footer">
+    <div class="container">
+      <div class="ck-footer__grid">
+        <div>
+          <p class="ck-footer__logo">HOLDDER</p>
+          <p>Loja oficial de tecnologia, eletrodomésticos e casa conectada com estoque próprio e entrega garantida em todo o Brasil.</p>
+          <p>📞 (11) 4003-8920</p>
+          <p>✉️ atendimento@holdder.com.br</p>
+          <p>🕘 Seg a Sex: 8h às 20h · Sáb: 9h às 18h</p>
+        </div>
+        <div>
+          <h4>Políticas da Loja</h4>
+          <a href="#">Política de Trocas e Devoluções</a>
+          <a href="#">Política de Reembolso (30 dias)</a>
+          <a href="#">Frete e Prazos de Entrega</a>
+          <a href="#">Política de Privacidade (LGPD)</a>
+          <a href="#">Termos e Condições de Uso</a>
+        </div>
+        <div>
+          <h4>Atendimento ao Cliente</h4>
+          <a href="#">Acompanhar meu Pedido</a>
+          <a href="#">Retire na Loja em 2 horas</a>
+          <a href="#">Garantia e Assistência Técnica</a>
+          <a href="#">Central de Ajuda e FAQ</a>
+          <a href="#">Sobre a HOLDDER</a>
+        </div>
+        <div>
+          <h4>Pagamento e Segurança</h4>
+          <div class="ck-chips" style="margin-bottom:10px">
+            <span class="ck-chip">Pix (10% OFF)</span><span class="ck-chip">Visa</span><span class="ck-chip">Mastercard</span>
+            <span class="ck-chip">Elo</span><span class="ck-chip">Amex</span><span class="ck-chip">Boleto</span>
+          </div>
+          <p>🔒 Site Seguro · SSL 256-bit</p>
+          <p>Checkout criptografado e Nota Fiscal</p>
+        </div>
+      </div>
+      <div class="ck-footer__base">
+        <span>HOLDDER Comércio Eletrônico Ltda. - CNPJ: 42.819.350/0001-64 · Av. Paulista, 1374 — Bela Vista, São Paulo — SP, CEP 01310-100</span>
+        <span>© 2026 HOLDDER · Todos os direitos reservados</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="holdder-chat" id="holdder-chat">
+    <div class="holdder-chat__box" id="holdder-chat-box" hidden>
+      <div class="holdder-chat__topo">
+        <div>
+          <strong>Atendimento HOLDDER</strong>
+          <small>Online agora</small>
+        </div>
+        <button type="button" class="holdder-chat__fechar" id="holdder-chat-fechar">✕</button>
+      </div>
+      <div class="holdder-chat__msgs" id="holdder-chat-msgs">
+        <div class="holdder-chat__msg holdder-chat__msg--bot">👋 Olá! Sou a assistente virtual da HOLDDER. Como posso ajudar?</div>
+      </div>
+      <form class="holdder-chat__input" id="holdder-chat-form">
+        <input type="text" id="holdder-chat-input" placeholder="Escreva sua mensagem..." autocomplete="off">
+        <button type="submit" aria-label="Enviar">➤</button>
+      </form>
+    </div>
+    <button type="button" class="holdder-chat__btn" id="holdder-chat-toggle">💬 Atendimento</button>
+  </div>
+
+
+  <script>
+    const fmt = v => 'R$ ' + v.toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2});
+    const dados = JSON.parse(sessionStorage.getItem('holdderCheckout') || 'null')
+      || { nome:'Smart TV QLED 55" 4K UHD 120Hz', preco:2699, img:'imagens/image_1.png', qtd:1 };
+
+    let qtd = dados.qtd || 1;
+    let frete = 0;
+    let pagamento = 'pix';
+    let cupom = false;
+    const upsells = {};
+
+    document.getElementById('ck-item-nome').textContent = dados.nome;
+    const imgItem = document.querySelector('.ck-resumo__item img');
+    if (imgItem && dados.img) imgItem.src = dados.img;
+
+    const unitario = () => pagamento === 'cartao' ? dados.preco * 1.11 : dados.preco;
+
+    function mudarQtd(d) { qtd = Math.max(1, Math.min(5, qtd + d)); document.getElementById('ck-qtd').textContent = qtd; recalcular(); }
+
+    function escolherEnvio(btn, custo) {
+      frete = custo;
+      document.querySelectorAll('.ck-entrega__opt').forEach(b => b.classList.remove('sel'));
+      btn.classList.add('sel');
+      recalcular();
+    }
+
+    function trocarPagamento(modo, btn) {
+      pagamento = modo;
+      ['pix','cartao','carteira','boleto'].forEach(m => document.getElementById('painel-' + m).hidden = m !== modo);
+      document.querySelectorAll('.ck-tab').forEach(b => b.classList.remove('sel'));
+      btn.classList.add('sel');
+      recalcular();
+    }
+
+    function escolherCarteira(btn) {
+      document.querySelectorAll('#painel-carteira .ck-social__btn').forEach(b => b.classList.remove('sel'));
+      btn.classList.add('sel');
+    }
+
+    function toggleUpsell(id, preco, btn) {
+      if (upsells[id]) { delete upsells[id]; btn.textContent = '+ Adicionar'; btn.classList.remove('on'); }
+      else { upsells[id] = preco; btn.textContent = '✓ Adicionado'; btn.classList.add('on'); }
+      recalcular();
+    }
+
+    function aplicarCupom() {
+      cupom = (document.getElementById('ck-cupom').value || '').trim().length > 0;
+      document.getElementById('ck-cupom-msg').hidden = !cupom;
+      document.getElementById('ck-cupom-row').hidden = !cupom;
+      recalcular();
+    }
+
+    function buscarCep() {
+      const i = document.getElementById('ck-cep');
+      const raw = (i.value || '').replace(/\D/g, '');
+      if (raw.length === 8) i.value = raw.slice(0,5) + '-' + raw.slice(5);
+    }
+
+    function preencherSocial(p) {
+      document.getElementById('ck-email').value = p === 'Apple' ? 'mariana.silva@icloud.com' : 'mariana.silva@gmail.com';
+      document.getElementById('ck-nome').value = 'Mariana Ribeiro da Silva';
+      document.getElementById('ck-cpf').value = '384.910.228-40';
+      document.getElementById('ck-fone').value = '(11) 98421-3390';
+      const s = document.getElementById('social-status');
+      s.hidden = false;
+      s.textContent = '✅ Conectado via ' + p;
+    }
+
+    function recalcular() {
+      const unit = unitario();
+      const itemTotal = unit * qtd;
+      const bump = document.getElementById('ck-bump').checked ? 129 : 0;
+      const upsellTotal = Object.values(upsells).reduce((s,v) => s + v, 0);
+      const desc = cupom ? 50 : 0;
+      const total = Math.max(0, itemTotal + bump + upsellTotal + frete - desc);
+
+      document.getElementById('ck-item-preco').textContent = fmt(itemTotal);
+      document.getElementById('ck-subtotal').textContent = fmt(itemTotal + bump);
+      document.getElementById('ck-upsell-total').textContent = '+ ' + fmt(upsellTotal);
+      document.getElementById('ck-upsell-row').hidden = upsellTotal === 0;
+      document.getElementById('ck-frete').textContent = frete === 0 ? 'Grátis' : fmt(frete);
+      document.getElementById('ck-total').textContent = fmt(total);
+      document.getElementById('pix-economia').textContent = fmt((unit * 1.11 - unit) * qtd);
+
+      const labels = { pix:'Total no Pix', cartao:'Total no Cartão', carteira:'Total na Carteira Digital', boleto:'Total no Boleto' };
+      const botoes = { pix:'🔒 Finalizar pedido no Pix', cartao:'💳 Pagar com Cartão', carteira:'👛 Pagar com Carteira Digital', boleto:'🧾 Gerar Boleto' };
+      document.getElementById('ck-total-label').textContent = labels[pagamento];
+      document.getElementById('ck-btn-texto').textContent = botoes[pagamento] + ' · ' + fmt(total);
+    }
+
+    function finalizarPedido() {
+      document.getElementById('ck-msg').hidden = false;
+    }
+
+    let seg = 14 * 60 + 48;
+    setInterval(() => {
+      seg = seg > 0 ? seg - 1 : 14 * 60 + 48;
+      document.getElementById('ck-timer').textContent =
+        String(Math.floor(seg / 60)).padStart(2,'0') + ':' + String(seg % 60).padStart(2,'0');
+    }, 1000);
+
+    const chatToggle = document.getElementById('holdder-chat-toggle');
+    if (chatToggle) {
+      const chatBox = document.getElementById('holdder-chat-box');
+      const chatMsgs = document.getElementById('holdder-chat-msgs');
+      const chatForm = document.getElementById('holdder-chat-form');
+      const chatInput = document.getElementById('holdder-chat-input');
+      const fecharChat = () => { chatBox.hidden = true; };
+      const addMsg = (texto, tipo) => {
+        const div = document.createElement('div');
+        div.className = 'holdder-chat__msg holdder-chat__msg--' + tipo;
+        div.textContent = texto;
+        chatMsgs.appendChild(div);
+        chatMsgs.scrollTop = chatMsgs.scrollHeight;
+      };
+      const responder = txt => {
+        const t = txt.toLowerCase();
+        if (t.includes('entrega') || t.includes('prazo') || t.includes('frete')) return 'Fazemos entrega expressa que chega amanhã nas capitais e retirada em 2 horas na loja. 😊';
+        if (t.includes('pix') || t.includes('desconto') || t.includes('pagamento')) return 'No Pix você ganha 10% de desconto e também parcelamos em até 10x sem juros no cartão.';
+        if (t.includes('troca') || t.includes('devolu')) return 'Você tem 30 dias para trocas ou devolução grátis. Preciso de mais algum detalhe?';
+        if (t.includes('garantia')) return 'Todos os produtos têm 12 meses de garantia oficial do fabricante. 🛡️';
+        if (t.includes('hor') || t.includes('atendimento')) return 'Nosso atendimento funciona de Seg a Sex das 8h às 20h e Sáb das 9h às 18h.';
+        return 'Entendi! Um atendente da HOLDDER vai te responder em instantes. Enquanto isso, posso ajudar com entrega, pagamento, trocas ou garantia.';
+      };
+      chatToggle.addEventListener('click', () => {
+        if (chatBox.hidden) { chatBox.hidden = false; chatInput.focus(); } else { fecharChat(); }
+      });
+      document.getElementById('holdder-chat-fechar').addEventListener('click', fecharChat);
+      chatForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const txt = chatInput.value.trim();
+        if (!txt) return;
+        addMsg(txt, 'user');
+        chatInput.value = '';
+        setTimeout(() => addMsg(responder(txt), 'bot'), 600);
+      });
+    }
+
+    recalcular();
+  </script>
+</body>
+</html>

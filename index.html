@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="index.css">
+  <title>HOLDDER - Global Marketing Place</title>
+</head>
+<body>
+
+  <div class="topo-aviso">
+    <div class="container topo-aviso__inner">
+      <span>🚚 Frete grátis acima de R$ 199 &nbsp;•&nbsp; Entrega amanhã para capitais</span>
+      <span class="topo-aviso__cep">📍 CEP 01101-100 · São Paulo · <a href="#">Definir no carrinho</a></span>
+    </div>
+  </div>
+
+  <header class="cabecalho">
+    <div class="container cabecalho__inner">
+      <a href="#" class="logo">HOLDDER</a>
+
+      <form class="busca" role="search" id="form-busca">
+        <input type="text" id="campo-busca" placeholder="Busque por Smart TV, Smartphone, Air Fryer, Notebook...">
+        <button type="submit" aria-label="Buscar">🔍</button>
+      </form>
+
+      <nav class="acoes">
+        <a href="#" class="acao">
+          <span class="acao__icone">👤</span>
+          <span class="acao__texto">Entrar</span>
+        </a>
+        <a href="#" class="acao" id="abrir-carrinho">
+          <span class="acao__icone">🛒</span>
+          <span class="acao__texto">Carrinho</span>
+          <span class="acao__contador" id="contador">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <nav class="menu-categorias">
+    <div class="container menu-categorias__inner">
+      <a href="#" class="menu-categorias__item ativo">☰ Todos</a>
+      <a href="#" class="menu-categorias__item">📺 TV &amp; Vídeo</a>
+      <a href="#" class="menu-categorias__item">📱 Smartphones</a>
+      <a href="#" class="menu-categorias__item">💻 Informática</a>
+      <a href="#" class="menu-categorias__item">🍳 Casa &amp; Cozinha</a>
+      <a href="#" class="menu-categorias__item">🎧 Áudio</a>
+      <span class="menu-categorias__espaco"></span>
+      <a href="#" class="menu-categorias__destaque">⚡ Ofertas Relâmpago</a>
+      <a href="#" class="menu-categorias__destaque">🎧 Caixa de Redes</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="container hero__inner">
+      <div class="hero__principal">
+        <span class="selo selo--laranja">⚡ Oferta Festival Casa &amp; Tech</span>
+        <h1>Sua casa conectada<br><span>com entrega amanhã</span></h1>
+        <p>Ganhe 10% de desconto extra pagando no Pix ou parcele em até 10x sem juros com retirada rápida na loja.</p>
+        <div class="hero__botoes">
+          <a href="#" class="btn btn--laranja">Explorar ofertas →</a>
+          <a href="#" class="btn btn--vidro">✨ Ver canais de venda e redes sociais</a>
+        </div>
+      </div>
+
+      <aside class="oferta-relampago">
+        <div class="oferta-relampago__topo">
+          <span class="oferta-relampago__titulo">⚡ Oferta Relâmpago</span>
+          <span class="oferta-relampago__timer" id="timer">02:47:18</span>
+        </div>
+        <div class="oferta-relampago__imagem">
+          <img src="imagens/image_1.png" alt="Smart TV OLED" onerror="this.style.display='none'">
+        </div>
+        <span class="selo selo--verde">Frete Grátis · Retire na loja</span>
+        <div class="produto__nota">⭐ 4.9 (1.280)</div>
+        <h3>Smart TV OLED 55" 4K UHD 120Hz Gaming Hub</h3>
+        <p class="produto__preco-antigo">R$ 3.599,00</p>
+        <p class="produto__preco">R$ 2.699,00 <span>no Pix</span></p>
+        <p class="produto__parcelas">ou 10x de R$ 359,90 sem juros</p>
+        <button class="btn btn--pix btn-comprar" data-nome="Smart TV OLED 55'' 4K" data-preco="2699.00">💳 Comprar com Pix</button>
+      </aside>
+    </div>
+  </section>
+
+  <section class="secao" id="secao-busca" hidden>
+    <div class="container">
+      <div class="secao__cabecalho">
+        <div>
+          <h2 id="busca-titulo">Resultados da busca</h2>
+          <p class="secao__sub" id="busca-sub"></p>
+        </div>
+        <a href="#" class="link" id="busca-limpar">Limpar busca →</a>
+      </div>
+      <div class="produtos-grid" id="grid-busca"></div>
+      <p class="secao__sub" id="busca-vazio" hidden>Nenhum produto encontrado. Tente outro termo.</p>
+    </div>
+  </section>
+
+  <section class="vantagens">
+    <div class="container vantagens__inner">
+      <div class="vantagem"><span class="vantagem__icone">🏷️</span><div><strong>10% OFF no Pix</strong><small>Aprovação instantânea</small></div></div>
+      <div class="vantagem"><span class="vantagem__icone">💳</span><div><strong>Até 10x sem juros</strong><small>Cartão Viseon ou bancos</small></div></div>
+      <div class="vantagem"><span class="vantagem__icone">🚚</span><div><strong>Entrega amanhã</strong><small>Envio full para todo o país</small></div></div>
+      <div class="vantagem"><span class="vantagem__icone">🛡️</span><div><strong>Compra Garantida</strong><small>Trocas fáceis em 30 dias</small></div></div>
+    </div>
+  </section>
+
+  <section class="secao">
+    <div class="container">
+      <div class="secao__cabecalho">
+        <h2>Navegue por categorias</h2>
+        <a href="#" class="link">Ver todos →</a>
+      </div>
+      <div class="categorias__grid" id="categorias-grid"></div>
+    </div>
+  </section>
+
+  <section class="secao">
+    <div class="container">
+      <div class="secao__cabecalho">
+        <div>
+          <h2>Campeões de venda hoje</h2>
+          <p class="secao__sub">Produtos selecionados com desconto no Pix e entrega imediata.</p>
+        </div>
+        <div class="secao__acoes">
+          <a href="#" class="btn btn--escuro">Adicionar</a>
+          <a href="#" class="link">Expandir produtos →</a>
+        </div>
+      </div>
+      <div class="produtos-grid" id="grid-campeoes"></div>
+    </div>
+  </section>
+
+  <section class="festival">
+    <div class="container festival__inner">
+      <span class="selo selo--laranja">⚡ Festival Casa &amp; Cozinha · 03 a 15 de setembro</span>
+      <h2>Renove sua cozinha e casa com até 40% OFF</h2>
+      <p>Combine eletroportáteis, robôs aspiradores e cafeteiras com frete grátis e retirada em 2 horas.</p>
+      <a href="#" class="btn btn--laranja">Aproveitar festival →</a>
+    </div>
+  </section>
+
+  <section class="secao">
+    <div class="container">
+      <div class="secao__cabecalho">
+        <div>
+          <h2>Destaques do Festival Casa &amp; Tech</h2>
+          <p class="secao__sub">Produtos selecionados com envio imediato e 10% OFF no Pix</p>
+        </div>
+        <a href="#" class="link">8 ofertas exclusivas →</a>
+      </div>
+      <div class="produtos-grid" id="grid-destaques"></div>
+    </div>
+  </section>
+
+  <section class="secao">
+    <div class="container promos">
+      <article class="promo promo--verde">
+        <div class="promo__texto">
+          <small class="promo__tag">Casa Inteligente &amp; Cozinha</small>
+          <h3>Eletroportáteis com até 30% OFF</h3>
+          <p>Air fryers, cafeteiras espresso e robôs aspiradores com entrega rápida.</p>
+          <a href="#" class="btn btn--escuro">Ver cozinha</a>
+        </div>
+        <div class="promo__imagem"><img src="imagens/image_3.png" alt="Air Fryer" onerror="this.style.display='none'"></div>
+      </article>
+
+      <article class="promo promo--azul">
+        <div class="promo__texto">
+          <small class="promo__tag">Produtividade &amp; Áudio</small>
+          <h3>Monte seu setup Home Office</h3>
+          <p>Notebooks ultrafinos e fones com cancelamento de ruído em 10x sem juros.</p>
+          <a href="#" class="btn btn--escuro">Ver informática</a>
+        </div>
+        <div class="promo__imagem"><img src="imagens/image_2.png" alt="Notebook" onerror="this.style.display='none'"></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="secao">
+    <div class="container">
+      <div class="app-banner">
+        <div class="app-banner__texto">
+          <span class="selo selo--laranja">⚡ Exclusivo no App</span>
+          <h2>Leve a HOLDDER no bolso e aproveite ofertas exclusivas no app</h2>
+          <p>Rastreie suas entregas em tempo real, alertas de queda de preço e finalize compras em segundos com Pix ou Cartão Digital.</p>
+          <div class="app-banner__botoes">
+            <a href="#" class="btn btn--branco">🍎 Baixar na App Store (iOS)</a>
+            <a href="#" class="btn btn--contorno">🤖 Baixar no Google Play (Android)</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao">
+    <div class="container">
+      <div class="secao__cabecalho">
+        <div>
+          <h2>Ofertas exclusivas no app HOLDDER</h2>
+          <p class="secao__sub">Produtos com preços especiais para quem compra pelo aplicativo</p>
+        </div>
+        <a href="#" class="link">Ver todas as ofertas →</a>
+      </div>
+      <div class="produtos-grid" id="grid-app"></div>
+    </div>
+  </section>
+
+  <footer class="rodape">
+    <div class="container">
+      <div class="rodape__grid">
+        <div class="rodape__coluna">
+          <a href="#" class="logo logo--claro">HOLDDER</a>
+          <p>Empresa premium de tecnologia e casa inteligente, com produtos selecionados, entrega rápida e garantia estendida para todo o Brasil.</p>
+          <p class="rodape__contato">📞 (11) 4003-8920</p>
+          <p class="rodape__contato">Seg a Sex 08h–20h | Sáb 08h–18h</p>
+        </div>
+        <div class="rodape__coluna">
+          <h4>Políticas de Loja</h4>
+          <a href="#">Política de Trocas e Devoluções</a>
+          <a href="#">Política de Reembolso (30 dias)</a>
+          <a href="#">Frete e Prazos de Entrega</a>
+          <a href="#">Política de Privacidade (LGPD)</a>
+          <a href="#">Termos e Condições de Uso</a>
+        </div>
+        <div class="rodape__coluna">
+          <h4>Atendimento ao Cliente</h4>
+          <a href="#">Acompanhar Meu Pedido</a>
+          <a href="#">Retire na Loja em 2 horas</a>
+          <a href="#">Garantia e Assistência Técnica</a>
+          <a href="#">Central de Ajuda e FAQ</a>
+          <a href="#">Sobre a HOLDDER</a>
+        </div>
+        <div class="rodape__coluna">
+          <h4>Pagamento e Segurança</h4>
+          <div class="rodape__pagamentos">
+            <span>💳 Pix (10% OFF)</span>
+            <span>Visa</span>
+            <span>Mastercard</span>
+            <span>Boleto</span>
+          </div>
+          <p class="rodape__seguro">🔒 Site Seguro • SSL 256 bits</p>
+          <p>Checkout otimizado e ambiente 100% protegido.</p>
+        </div>
+      </div>
+      <div class="rodape__base">
+        <p>HOLDDER Comércio Eletrônico Ltda — CNPJ 48.893.806/0001-04</p>
+        <p>© 2026 HOLDDER • Todos os direitos reservados • Preços e condições válidos exclusivamente para compras no site.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="overlay" class="overlay"></div>
+  <aside id="carrinho-lateral" class="carrinho-lateral">
+    <div class="carrinho-topo">
+      <h2>Seu carrinho</h2>
+      <button type="button" id="fechar-carrinho" class="fechar-carrinho">✕</button>
+    </div>
+    <ul id="lista-carrinho"></ul>
+    <p class="total">Total: R$ <span id="total">0,00</span></p>
+    <form id="form-checkout">
+      <button type="submit">Finalizar compra</button>
+    </form>
+    <p id="mensagem" class="mensagem"></p>
+  </aside>
+
+  <div class="holdder-chat" id="holdder-chat">
+    <div class="holdder-chat__box" id="holdder-chat-box" hidden>
+      <div class="holdder-chat__topo">
+        <div>
+          <strong>Atendimento HOLDDER</strong>
+          <small>Online agora</small>
+        </div>
+        <button type="button" class="holdder-chat__fechar" id="holdder-chat-fechar">✕</button>
+      </div>
+      <div class="holdder-chat__msgs" id="holdder-chat-msgs">
+        <div class="holdder-chat__msg holdder-chat__msg--bot">👋 Olá! Sou a assistente virtual da HOLDDER. Como posso ajudar?</div>
+      </div>
+      <form class="holdder-chat__input" id="holdder-chat-form">
+        <input type="text" id="holdder-chat-input" placeholder="Escreva sua mensagem..." autocomplete="off">
+        <button type="submit" aria-label="Enviar">➤</button>
+      </form>
+    </div>
+    <button type="button" class="holdder-chat__btn" id="holdder-chat-toggle">💬 Atendimento</button>
+  </div>
+
+  <script src="index.js"></script>
+</body>
+</html>

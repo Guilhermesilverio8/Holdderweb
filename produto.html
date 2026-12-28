@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="index.css">
+  <title>HOLDDER — Smart TV QLED 55" 4K UHD 120Hz Gaming Hub</title>
+  <style>
+    .breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; color: var(--cinza-texto); padding: 16px 0 4px; }
+    .breadcrumb a:hover { color: var(--azul); }
+    .breadcrumb strong { color: #0f172a; font-weight: 600; }
+    .pdp { display: grid; grid-template-columns: 1.6fr 1fr; gap: 28px; align-items: start; padding-bottom: 30px; }
+    .galeria__principal { position: relative; background: #fff; border: 1px solid var(--cinza-borda); border-radius: var(--raio); padding: 24px; display: flex; align-items: center; justify-content: center; min-height: 380px; }
+    .galeria__principal img { max-height: 340px; object-fit: contain; }
+    .galeria__selo { position: absolute; top: 16px; left: 16px; }
+    .galeria__favorito { position: absolute; top: 14px; right: 14px; font-size: 18px; color: #cbd5e1; cursor: pointer; }
+    .galeria__360 { position: absolute; bottom: 16px; left: 16px; background: rgba(15,23,42,.85); color: #fff; font-size: 12px; padding: 6px 12px; border-radius: 999px; }
+    .galeria__thumbs { display: flex; gap: 10px; margin-top: 12px; }
+    .galeria__thumb { width: 72px; height: 72px; border: 1px solid var(--cinza-borda); border-radius: 10px; background: #fff; display: flex; align-items: center; justify-content: center; padding: 6px; cursor: pointer; }
+    .galeria__thumb img { max-height: 100%; max-width: 100%; object-fit: contain; }
+    .galeria__thumb.selecionado { border: 2px solid var(--azul); }
+    .galeria__thumb--video { position: relative; background: #0f172a; }
+    .galeria__thumb--video span { color: #fff; font-size: 10px; text-align: center; }
+
+    .bloco { background: #fff; border: 1px solid var(--cinza-borda); border-radius: var(--raio); padding: 22px; margin-bottom: 22px; }
+    .bloco__titulo { font-size: 20px; font-weight: 700; color: #0f172a; margin: 0 0 4px; }
+    .bloco__sub { font-size: 13px; color: var(--cinza-texto); margin: 0 0 16px; }
+    .videos-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .video-card { border-radius: 12px; overflow: hidden; position: relative; background: #0f172a; color: #fff; aspect-ratio: 9/16; display: flex; flex-direction: column; }
+    .video-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .75; }
+    .video-card__topo { position: relative; padding: 10px; font-size: 11px; font-weight: 700; }
+    .video-card__play { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 42px; height: 42px; border-radius: 50%; background: rgba(255,255,255,.9); color: #0f172a; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+    .video-card__base { position: relative; margin-top: auto; padding: 10px; font-size: 11px; display: flex; align-items: center; gap: 6px; }
+
+    .energia { background: linear-gradient(120deg, #0c1f3d, #0a1930); color: #fff; border-radius: var(--raio); padding: 32px; }
+    .energia h2 { font-size: 26px; margin: 10px 0; max-width: 560px; }
+    .energia p { color: #b6c3d6; max-width: 560px; font-size: 14px; }
+    .energia__cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 22px; }
+    .energia__card { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15); border-radius: 12px; padding: 16px; }
+    .energia__card strong { display: block; margin-bottom: 6px; font-size: 14px; }
+    .energia__card small { color: #b6c3d6; font-size: 12px; line-height: 1.5; }
+
+    .descricao__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 8px; }
+    .descricao__card { background: #f8fafc; border: 1px solid var(--cinza-borda); border-radius: 12px; padding: 18px; }
+    .descricao__card strong { display: block; margin-bottom: 6px; color: #0f172a; }
+    .descricao__card small { color: var(--cinza-texto); font-size: 12.5px; line-height: 1.6; }
+
+    .ficha { border: 1px solid var(--cinza-borda); border-radius: 12px; overflow: hidden; margin-top: 14px; }
+    .ficha__linha { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; padding: 14px 18px; font-size: 13.5px; border-bottom: 1px solid var(--cinza-borda); }
+    .ficha__linha:last-child { border-bottom: none; }
+    .ficha__linha:nth-child(odd) { background: #f8fafc; }
+    .ficha__linha dt { font-weight: 600; color: #0f172a; }
+    .ficha__linha dd { margin: 0; color: var(--cinza-texto); }
+
+    .aval-topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .aval-badge { background: #e6f4f6; color: #004b59; font-size: 13px; font-weight: 700; padding: 8px 14px; border-radius: 999px; }
+    .aval-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 16px; }
+    .aval-card { border: 1px solid var(--cinza-borda); border-radius: 12px; padding: 16px; }
+    .aval-card__verificado { font-size: 11px; color: var(--verde); font-weight: 700; margin-bottom: 8px; }
+    .aval-card__nota { font-weight: 700; color: #f59e0b; font-size: 13px; }
+    .aval-card h4 { font-size: 13.5px; margin: 6px 0; }
+    .aval-card p { font-size: 12.5px; color: var(--cinza-texto); margin: 0 0 8px; line-height: 1.5; }
+    .aval-card span { font-size: 12px; color: #94a3b8; }
+    .aval-vermais { display: block; margin: 20px auto 0; }
+
+    .pdp__direita { position: sticky; top: 90px; align-self: start; }
+    .buybox { background: #fff; border: 1px solid var(--cinza-borda); border-radius: var(--raio); padding: 22px; box-shadow: var(--sombra); }
+    .buybox__loja { display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: var(--cinza-texto); padding-bottom: 12px; border-bottom: 1px solid var(--cinza-borda); }
+    .buybox h1 { font-size: 22px; line-height: 1.25; margin: 14px 0 8px; color: #0f172a; }
+    .buybox__sub { font-size: 13px; color: var(--cinza-texto); margin: 0 0 14px; }
+    .buybox__nota { font-size: 13px; color: #f59e0b; font-weight: 600; }
+    .tamanhos { display: flex; gap: 10px; margin: 16px 0; }
+    .tamanho { flex: 1; text-align: center; padding: 10px; border: 1px solid var(--cinza-borda); border-radius: 10px; background: #f8fafc; font-weight: 600; font-size: 14px; cursor: pointer; }
+    .tamanho.selecionado { border: 2px solid var(--azul); background: #e6f4f6; color: var(--azul); }
+    .preco-bloco { background: #f8fafc; border: 1px solid var(--cinza-borda); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+    .preco-bloco__linha { display: flex; align-items: center; gap: 10px; }
+    .preco-bloco__antigo { color: var(--cinza-texto); text-decoration: line-through; font-size: 13px; }
+    .preco-bloco__economia { background: #fff3dc; color: #7a4100; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+    .preco-bloco__pix { font-size: 28px; font-weight: 800; color: var(--azul-escuro); }
+    .preco-bloco__pix small { font-size: 13px; font-weight: 600; color: var(--azul); }
+    .preco-bloco__parcela { font-size: 12.5px; color: var(--cinza-texto); }
+    .qtd-linha { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+    .qtd { display: inline-flex; align-items: center; border: 1px solid var(--cinza-borda); border-radius: 999px; padding: 4px; background: #f8fafc; }
+    .qtd button { width: 34px; height: 34px; border-radius: 50%; border: none; background: none; font-size: 18px; cursor: pointer; color: #0f172a; }
+    .qtd button:hover { background: #e2e8f0; }
+    .qtd span { width: 32px; text-align: center; font-weight: 700; }
+    .estoque { font-size: 13px; color: var(--verde); font-weight: 600; }
+    .buybox__acoes { display: flex; flex-direction: column; gap: 10px; }
+    .frete { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--cinza-borda); display: flex; flex-direction: column; gap: 12px; }
+    .frete__cep { display: flex; gap: 8px; }
+    .frete__cep input { flex: 1; padding: 11px 14px; border: 1px solid var(--cinza-borda); border-radius: 10px; font-size: 14px; }
+    .frete__calc { background: var(--azul-escuro); color: #fff; border: none; border-radius: 10px; padding: 0 18px; font-weight: 600; cursor: pointer; }
+    .frete__item { display: flex; align-items: center; justify-content: space-between; font-size: 13px; }
+    .frete__item strong { display: block; color: #0f172a; }
+    .frete__item small { color: var(--cinza-texto); }
+    .frete__item b { color: var(--verde); }
+    .garantia { background: #e6f4f6; border: 1px solid #b6e3ea; border-radius: 12px; padding: 14px; font-size: 12.5px; color: #004b59; display: flex; gap: 10px; }
+
+    @media (max-width: 1024px) {
+      .pdp { grid-template-columns: 1fr; }
+      .buybox { position: static; }
+      .pdp__direita { position: static; }
+      .videos-grid { grid-template-columns: repeat(2, 1fr); }
+      .energia__cards, .aval-grid, .descricao__grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .videos-grid { grid-template-columns: 1fr; }
+      .galeria__principal { min-height: 260px; padding: 14px; }
+      .galeria__principal img { max-height: 220px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topo-aviso">
+    <div class="container topo-aviso__inner">
+      <span>🚚 Frete grátis acima de R$ 199 &nbsp;•&nbsp; Entrega amanhã para capitais</span>
+      <span class="topo-aviso__cep">📍 CEP 01101-100 · São Paulo · <a href="#">Definir no carrinho</a></span>
+    </div>
+  </div>
+
+  <header class="cabecalho">
+    <div class="container cabecalho__inner">
+      <a href="index.html" class="logo">HOLDDER</a>
+      <form class="busca" role="search" onsubmit="return false">
+        <input type="text" placeholder="Busque por Smart TV, Smartphone, Air Fryer, Notebook...">
+        <button type="submit" aria-label="Buscar">🔍</button>
+      </form>
+      <nav class="acoes">
+        <a href="#" class="acao"><span class="acao__icone">👤</span><span class="acao__texto">Entrar</span></a>
+        <a href="#" class="acao" id="abrir-carrinho">
+          <span class="acao__icone">🛒</span>
+          <span class="acao__texto">Carrinho</span>
+          <span class="acao__contador" id="contador">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <nav class="menu-categorias">
+    <div class="container menu-categorias__inner">
+      <a href="index.html" class="menu-categorias__item">☰ Todos</a>
+      <a href="#" class="menu-categorias__item ativo">📺 TV &amp; Vídeo</a>
+      <a href="#" class="menu-categorias__item">📱 Smartphones</a>
+      <a href="#" class="menu-categorias__item">💻 Informática</a>
+      <a href="#" class="menu-categorias__item">🍳 Casa &amp; Cozinha</a>
+      <a href="#" class="menu-categorias__item">🎧 Áudio</a>
+      <span class="menu-categorias__espaco"></span>
+      <a href="index.html" class="menu-categorias__destaque">⚡ Ofertas Relâmpago</a>
+      <a href="index.html" class="menu-categorias__destaque">🎧 Caixa de Redes</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <nav class="breadcrumb">
+      <a href="index.html">Início</a>
+      <span>›</span>
+      <a href="#">TV &amp; Vídeo</a>
+      <span>›</span>
+      <a href="#">Smart TV</a>
+      <span>›</span>
+      <strong>Smart TV QLED 55" 4K UHD 120Hz Gaming Hub</strong>
+    </nav>
+  </div>
+
+  <main class="container">
+    <div class="pdp">
+
+      <div class="pdp__esquerda">
+
+        <section class="galeria">
+          <div class="galeria__principal">
+            <span class="selo selo--laranja galeria__selo" id="pdp-selo">-25% OFF</span>
+            <span class="galeria__favorito">♡</span>
+            <img id="imagem-principal" src="imagens/image_1.png" alt="Smart TV QLED 55 polegadas" onerror="this.style.visibility='hidden'">
+            <span class="galeria__360">🔄 Assistir Video Review · 02:15</span>
+          </div>
+          <div class="galeria__thumbs">
+            <div class="galeria__thumb selecionado" data-img="imagens/image_1.png"><img src="imagens/image_1.png" alt="Frontal" onerror="this.style.visibility='hidden'"></div>
+            <div class="galeria__thumb" data-img="imagens/image_12.png"><img src="imagens/image_12.png" alt="Ambiente" onerror="this.style.visibility='hidden'"></div>
+            <div class="galeria__thumb" data-img="imagens/image_11.png"><img src="imagens/image_11.png" alt="Combo Soundbar" onerror="this.style.visibility='hidden'"></div>
+            <div class="galeria__thumb galeria__thumb--video"><span>▶ Video<br>02:15</span></div>
+          </div>
+        </section>
+
+        <section class="bloco" id="video-reviews">
+          <span class="selo selo--verde">Review em vídeo · Formato vertical</span>
+          <h2 class="bloco__titulo" style="margin-top:12px">Veja a QLED rodando na prática</h2>
+          <p class="bloco__sub">Compra tudo de quem já instalou em casa — toque para assistir de dentro.</p>
+          <div class="videos-grid">
+            <div class="video-card">
+              <img src="imagens/image_1.png" alt="" onerror="this.style.visibility='hidden'">
+              <div class="video-card__topo">⭐ 4.8</div>
+              <div class="video-card__play">▶</div>
+              <div class="video-card__base">@rafael.sense<br>Verificada</div>
+            </div>
+            <div class="video-card">
+              <img src="imagens/image_12.png" alt="" onerror="this.style.visibility='hidden'">
+              <div class="video-card__topo">⭐ 5.0</div>
+              <div class="video-card__play">▶</div>
+              <div class="video-card__base">@bruna.playzz<br>Verificada</div>
+            </div>
+            <div class="video-card">
+              <img src="imagens/image_14.png" alt="" onerror="this.style.visibility='hidden'">
+              <div class="video-card__topo">⭐ 4.9</div>
+              <div class="video-card__play">▶</div>
+              <div class="video-card__base">@casa.mayra<br>Verificada</div>
+            </div>
+            <div class="video-card">
+              <img src="imagens/image_1.png" alt="" onerror="this.style.visibility='hidden'">
+              <div class="video-card__topo">⭐ 4.8</div>
+              <div class="video-card__play">▶</div>
+              <div class="video-card__base">@tech.bruno<br>Verificada</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="bloco energia" id="experiencia">
+          <span class="selo selo--laranja">Tecnologia Quântica Direta</span>
+          <h2>Cinema em casa e fluidez de console de última geração</h2>
+          <p>Mais de 8 bilhões de tonalidades com brilho adaptativo e taxa nativa de 120Hz para cenas sem rastros.</p>
+          <div class="energia__cards">
+            <div class="energia__card"><strong>⚡ 120Hz Nativo + VRR</strong><small>Movimentos ultra suaves em jogos e transmissões, com painel de resposta imediata.</small></div>
+            <div class="energia__card"><strong>🎮 Gaming Hub Integrado</strong><small>Jogue títulos AAA direto da TV, com pareamento de até 4 controles e acesso rápido.</small></div>
+            <div class="energia__card"><strong>🔊 Dolby Vision &amp; Atmos</strong><small>Contraste cena a cena e áudio imersivo tridimensional.</small></div>
+          </div>
+        </section>
+
+        <section class="bloco" id="descricao">
+          <span class="selo" style="background:#eef2ff;color:var(--azul)">Sobre o produto</span>
+          <h2 class="bloco__titulo" style="margin-top:12px">Projetada para durar, calibrada para impressionar</h2>
+          <p class="bloco__sub">O design AirSlim com bordas praticamente invisíveis transforma a TV em uma janela limpa na parede ou no rack.</p>
+          <div class="descricao__grid">
+            <div class="descricao__card">
+              <strong>⚙️ Processador Neural 4K com IA</strong>
+              <small>Converte imagens em resoluções menores em qualidade próxima ao 4K em tempo real, com redução de ruído e pretos profundos em qualquer horário.</small>
+            </div>
+            <div class="descricao__card">
+              <strong>☀️ Casa Conectada &amp; Controle Solar</strong>
+              <small>Controle luzes e dispositivos Matter, Alexa ou Google Assistente pela tela. O controle recarrega por luz ambiente e elimina pilhas.</small>
+            </div>
+          </div>
+        </section>
+
+        <section class="bloco" id="ficha-tecnica">
+          <h2 class="bloco__titulo">Ficha Técnica</h2>
+          <p class="bloco__sub">Especificações oficiais do modelo QLED55-GH26</p>
+          <dl class="ficha">
+            <div class="ficha__linha"><dt>Tela e Resolução</dt><dd>QLED 55" 4K UHD (3840 x 2160) · HDR10+ / Dolby Vision IQ</dd></div>
+            <div class="ficha__linha"><dt>Taxa de Atualização</dt><dd>120Hz nativo · FreeSync Premium Pro · ALLM e VRR</dd></div>
+            <div class="ficha__linha"><dt>Áudio</dt><dd>40W RMS (2.2 canais) · Dolby Atmos · Sincronia Sonora</dd></div>
+            <div class="ficha__linha"><dt>Conexões</dt><dd>4x HDMI 2.1 (eARC) · 2x USB · Wi-Fi 6 Dual Band · Bluetooth 5.3</dd></div>
+            <div class="ficha__linha"><dt>Dimensões sem base</dt><dd>123,2 x 70,8 x 2,5 cm · Peso 15,8 kg · Padrão VESA 200x200</dd></div>
+            <div class="ficha__linha"><dt>Conteúdo da Embalagem</dt><dd>Smart TV QLED 55", Controle Remoto SolarCell, Cabo de força, Base metálica e Manual</dd></div>
+          </dl>
+        </section>
+
+        <section class="bloco" id="avaliacoes">
+          <div class="aval-topo">
+            <div>
+              <h2 class="bloco__titulo">Avaliações de quem já comprou</h2>
+              <p class="bloco__sub">Nota média 4.9 de 5 estrelas baseada em 1.280 pedidos verificados</p>
+            </div>
+            <span class="aval-badge">👍 98% recomendam</span>
+          </div>
+          <div class="aval-grid">
+            <div class="aval-card"><div class="aval-card__verificado">✔ Compra verificada</div><div class="aval-card__nota">5.0 ★</div><h4>Imagem absurda no PS5 e ótimo para filmes</h4><p>Os 120Hz fazem uma diferença clara nos jogos. A imagem é impecável, até mesmo para um perfil mais exigente.</p><span>Rafael M. · São Paulo, SP</span></div>
+            <div class="aval-card"><div class="aval-card__verificado">✔ Compra verificada</div><div class="aval-card__nota">5.0 ★</div><h4>Custo-benefício muito melhor comparado</h4><p>Mesmo sendo bem mais barata, entrega mais recurso e tem ótima construção.</p><span>Carlos S. · Curitiba, PR</span></div>
+            <div class="aval-card"><div class="aval-card__verificado">✔ Compra verificada</div><div class="aval-card__nota">4.0 ★</div><h4>Retirei na loja em menos de 2h</h4><p>Fechar o Pix com desconto, cheguei e retirei rapidinho. Perfeita a experiência de compra.</p><span>Lucas T. · Belo Horizonte, MG</span></div>
+            <div class="aval-card"><div class="aval-card__verificado">✔ Compra verificada</div><div class="aval-card__nota">5.0 ★</div><h4>Cores vivas e preto profundo</h4><p>Assistir um filme 4K no escuro é incrível. As cenas claras mantêm o detalhamento das sombras.</p><span>Mariana R. · Rio de Janeiro, RJ</span></div>
+            <div class="aval-card"><div class="aval-card__verificado">✔ Compra verificada</div><div class="aval-card__nota">5.0 ★</div><h4>Gaming Hub muito bom para não precisar de console</h4><p>Rodar os jogos direto na TV já pelo app funciona muito bem.</p><span>Felipe D. · Porto Alegre, RS</span></div>
+            <div class="aval-card"><div class="aval-card__verificado">✔ Compra verificada</div><div class="aval-card__nota">5.0 ★</div><h4>Atendimento fino e sem burocracia</h4><p>As notas e comentários de logística fizeram toda a diferença. Chegou antes do prazo e com garantia.</p><span>Juliana A. · Campinas, SP</span></div>
+          </div>
+          <button class="btn btn--escuro aval-vermais">Ver todas as 1.280 avaliações →</button>
+        </section>
+
+      </div>
+
+      <aside class="pdp__direita">
+        <div class="buybox">
+          <div class="buybox__loja">
+            <span>Vendido e entregue por <strong>HOLDDER</strong></span>
+            <span class="buybox__nota" id="pdp-nota">⭐ 4.9 (1.280)</span>
+          </div>
+
+          <h1 id="pdp-nome">Smart TV QLED 55" 4K UHD 120Hz Gaming Hub</h1>
+          <p class="buybox__sub" id="pdp-sub">Painel Quantum Dot 100% volume de cor, 4x HDMI 2.1, Dolby Vision IQ, Dolby Atmos e controle remoto solar.</p>
+
+          <span class="bloco__sub" id="tamanho-label" style="font-weight:600;color:#0f172a">Tamanho do TV</span>
+          <div class="tamanhos" id="tamanhos">
+            <button class="tamanho" onclick="selecionarTamanho(this, 2299, 3099)">50"</button>
+            <button class="tamanho selecionado" onclick="selecionarTamanho(this, 2699, 3599)">55"</button>
+            <button class="tamanho" onclick="selecionarTamanho(this, 3599, 4699)">65"</button>
+          </div>
+
+          <div class="preco-bloco">
+            <div class="preco-bloco__linha">
+              <span class="preco-bloco__antigo" id="preco-antigo">R$ 3.599,00</span>
+              <span class="preco-bloco__economia" id="economia">Economize R$ 900</span>
+            </div>
+            <div class="preco-bloco__linha" style="margin-top:6px">
+              <span class="preco-bloco__pix" id="preco-pix">R$ 2.699,00</span>
+              <small>no Pix (10% OFF)</small>
+            </div>
+            <p class="preco-bloco__parcela" id="parcela">ou R$ 2.998,80 em até 10x de R$ 299,88 sem juros no cartão</p>
+          </div>
+
+          <div class="qtd-linha">
+            <div class="qtd">
+              <button onclick="mudarQtd(-1)" aria-label="Diminuir">−</button>
+              <span id="pdp-qtd">1</span>
+              <button onclick="mudarQtd(1)" aria-label="Aumentar">+</button>
+            </div>
+            <span class="estoque">✔ Em estoque · Envio imediato</span>
+          </div>
+
+          <div class="buybox__acoes">
+            <button class="btn btn--pix" onclick="comprarAgora()">⚡ Comprar agora no Pix</button>
+            <button class="btn btn--escuro" id="btn-carrinho-pdp">🛒 Adicionar ao carrinho</button>
+          </div>
+
+          <div class="frete">
+            <span style="font-size:13px;color:var(--cinza-texto)">📦 Calcular frete e prazo</span>
+            <div class="frete__cep">
+              <input type="text" placeholder="CEP (ex.: 01310-100)">
+              <button class="frete__calc" onclick="alert('Entrega Expressa: chega amanhã para o CEP informado.')">Calcular</button>
+            </div>
+            <div class="frete__item"><div><strong>🚚 Entrega Expressa</strong><small>Chega amanhã · CEP 01101-100</small></div><b>Grátis</b></div>
+            <div class="frete__item"><div><strong>🏬 Retire na loja em 2 horas</strong><small>Disponível · Unidade Av. Paulista, 1000</small></div><b>Grátis</b></div>
+          </div>
+
+          <div class="garantia" style="margin-top:16px">🛡️ <span><strong>Compra Garantida HOLDDER:</strong> 30 dias para devolução grátis e 12 meses de garantia do fabricante.</span></div>
+        </div>
+      </aside>
+
+    </div>
+
+    <section class="secao" style="padding-top:10px">
+      <div class="secao__cabecalho">
+        <div>
+          <h2>Complete seu setup</h2>
+          <p class="secao__sub">Acessórios e eletrônicos que combinam com sua Smart TV QLED.</p>
+        </div>
+        <a href="index.html" class="link">Ver todos os produtos →</a>
+      </div>
+      <div class="produtos-grid" id="grid-setup"></div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <div class="rodape__grid">
+        <div class="rodape__coluna">
+          <a href="index.html" class="logo logo--claro">HOLDDER</a>
+          <p>Empresa premium de tecnologia e casa inteligente, com produtos selecionados, entrega rápida e garantia estendida para todo o Brasil.</p>
+          <p class="rodape__contato">📞 (11) 4003-8920</p>
+          <p class="rodape__contato">Seg a Sex 08h–20h | Sáb 08h–18h</p>
+        </div>
+        <div class="rodape__coluna">
+          <h4>Políticas de Loja</h4>
+          <a href="#">Política de Trocas e Devoluções</a>
+          <a href="#">Política de Reembolso (30 dias)</a>
+          <a href="#">Frete e Prazos de Entrega</a>
+          <a href="#">Política de Privacidade (LGPD)</a>
+          <a href="#">Termos e Condições de Uso</a>
+        </div>
+        <div class="rodape__coluna">
+          <h4>Atendimento ao Cliente</h4>
+          <a href="#">Acompanhar Meu Pedido</a>
+          <a href="#">Retire na Loja em 2 horas</a>
+          <a href="#">Garantia e Assistência Técnica</a>
+          <a href="#">Central de Ajuda e FAQ</a>
+          <a href="#">Sobre a HOLDDER</a>
+        </div>
+        <div class="rodape__coluna">
+          <h4>Pagamento e Segurança</h4>
+          <div class="rodape__pagamentos">
+            <span>💳 Pix (10% OFF)</span><span>Visa</span><span>Mastercard</span><span>Boleto</span>
+          </div>
+          <p class="rodape__seguro">🔒 Site Seguro · SSL 256 bits</p>
+          <p style="font-size:12px;color:#64748b">Checkout criptografado e Nota Fiscal eletrônica</p>
+        </div>
+      </div>
+      <div class="rodape__base">
+        <p>HOLDDER Comércio Eletrônico Ltda — CNPJ 48.893.806/0001-04</p>
+        <p>Av. Paulista, 1374 — Bela Vista, São Paulo — SP · © 2026 HOLDDER · Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="overlay" class="overlay"></div>
+  <aside id="carrinho-lateral" class="carrinho-lateral">
+    <div class="carrinho-topo">
+      <h2>Seu carrinho</h2>
+      <button type="button" id="fechar-carrinho" class="fechar-carrinho">✕</button>
+    </div>
+    <ul id="lista-carrinho"></ul>
+    <p class="total">Total: R$ <span id="total">0,00</span></p>
+    <form id="form-checkout">
+      <button type="submit">Finalizar compra</button>
+    </form>
+    <p id="mensagem" class="mensagem"></p>
+  </aside>
+
+  <div class="holdder-chat" id="holdder-chat">
+    <div class="holdder-chat__box" id="holdder-chat-box" hidden>
+      <div class="holdder-chat__topo">
+        <div><strong>Atendimento HOLDDER</strong><small>Online agora</small></div>
+        <button type="button" class="holdder-chat__fechar" id="holdder-chat-fechar">✕</button>
+      </div>
+      <div class="holdder-chat__msgs" id="holdder-chat-msgs">
+        <div class="holdder-chat__msg holdder-chat__msg--bot">👋 Olá! Sou a assistente virtual da HOLDDER. Como posso ajudar?</div>
+      </div>
+      <form class="holdder-chat__input" id="holdder-chat-form">
+        <input type="text" id="holdder-chat-input" placeholder="Escreva sua mensagem..." autocomplete="off">
+        <button type="submit" aria-label="Enviar">➤</button>
+      </form>
+    </div>
+    <button type="button" class="holdder-chat__btn" id="holdder-chat-toggle">💬 Atendimento</button>
+  </div>
+
+  <script>
+    const fmt = v => v.toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2});
+
+    let tamanhoAtual = '55"';
+    let precoPixAtual = 2699;
+    let precoCartaoAtual = 3599;
+    let quantidade = 1;
+
+    function atualizarPrecos() {
+      const economia = precoCartaoAtual - precoPixAtual;
+      document.getElementById('preco-antigo').textContent = 'R$ ' + fmt(precoCartaoAtual);
+      document.getElementById('economia').textContent = 'Economize R$ ' + fmt(economia);
+      document.getElementById('preco-pix').textContent = 'R$ ' + fmt(precoPixAtual);
+      const parcela = precoCartaoAtual / 10;
+      document.getElementById('parcela').textContent = `ou R$ ${fmt(precoCartaoAtual)} em até 10x de R$ ${fmt(parcela)} sem juros no cartão`;
+    }
+
+    function selecionarTamanho(btn, pix, cartao) {
+      document.querySelectorAll('.tamanho').forEach(b => b.classList.remove('selecionado'));
+      btn.classList.add('selecionado');
+      tamanhoAtual = btn.textContent.trim();
+      precoPixAtual = pix;
+      precoCartaoAtual = cartao;
+      atualizarPrecos();
+    }
+
+    function mudarQtd(delta) {
+      quantidade = Math.max(1, quantidade + delta);
+      document.getElementById('pdp-qtd').textContent = quantidade;
+    }
+
+    document.querySelectorAll('.galeria__thumb[data-img]').forEach(t => {
+      t.addEventListener('click', () => {
+        document.querySelectorAll('.galeria__thumb').forEach(x => x.classList.remove('selecionado'));
+        t.classList.add('selecionado');
+        document.getElementById('imagem-principal').src = t.dataset.img;
+      });
+    });
+
+    const setup = [
+      {img:'imagens/image_11.png', selo:'-20% OFF', nome:'Soundbar Dolby Atmos 300W + Subwoofer', nota:'4.8 (742)', de:1799, por:1399},
+      {img:'imagens/image_4.png', selo:'-22% OFF', nome:'Headphone Studio ANC Bluetooth 5.3', nota:'4.8 (912)', de:899, por:699},
+      {img:'imagens/image_14.png', selo:'-33% OFF', nome:'Monitor Gamer 27" QHD 165Hz IPS 1ms', nota:'4.9 (1.110)', de:2099, por:1399},
+      {img:'imagens/image_15.png', selo:'-25% OFF', nome:'Robô Aspirador Inteligente Wi-Fi Alexa', nota:'4.8 (1.120)', de:1799, por:1299}
+    ];
+
+    function criarCard(p) {
+      return `
+      <article class="produto">
+        <span class="produto__selo ${p.selo.includes('%') ? '' : 'produto__selo--verde'}">${p.selo}</span>
+        <span class="produto__favorito">♡</span>
+        <div class="produto__imagem"><img src="${p.img}" alt="${p.nome}" onerror="this.style.visibility='hidden'"></div>
+        <p class="produto__nota">⭐ ${p.nota}</p>
+        <h3 class="produto__nome">${p.nome}</h3>
+        <p class="produto__preco-antigo">R$ ${fmt(p.de)}</p>
+        <p class="produto__preco">R$ ${fmt(p.por)} <span>no Pix</span></p>
+        <p class="produto__parcelas">ou 10x de R$ ${fmt(p.por / 10)} sem juros</p>
+        <button class="btn-adicionar btn-comprar" data-nome="${p.nome.replace(/"/g,'')}" data-preco="${p.por}" data-img="${p.img}">🛒 Adicionar</button>
+      </article>`;
+    }
+    document.getElementById('grid-setup').innerHTML = setup.map(criarCard).join('');
+
+    let carrinho = [];
+    const contador = document.getElementById('contador');
+    const listaCarrinho = document.getElementById('lista-carrinho');
+    const campoTotal = document.getElementById('total');
+    const carrinhoLateral = document.getElementById('carrinho-lateral');
+    const overlay = document.getElementById('overlay');
+
+    const abrir = () => { carrinhoLateral.classList.add('aberto'); overlay.classList.add('ativo'); };
+    const fechar = () => { carrinhoLateral.classList.remove('aberto'); overlay.classList.remove('ativo'); };
+
+    document.getElementById('abrir-carrinho').addEventListener('click', e => { e.preventDefault(); abrir(); });
+    document.getElementById('fechar-carrinho').addEventListener('click', fechar);
+    overlay.addEventListener('click', fechar);
+
+    function adicionarItem(novo) {
+      const existe = carrinho.find(i => i.nome === novo.nome);
+      if (existe) existe.qtd += novo.qtd || 1;
+      else carrinho.push({...novo, qtd: novo.qtd || 1});
+      atualizar();
+    }
+
+    document.addEventListener('click', e => {
+      const btn = e.target.closest('.btn-comprar');
+      if (!btn) return;
+      adicionarItem({nome: btn.dataset.nome, preco: parseFloat(btn.dataset.preco), img: btn.dataset.img});
+      abrir();
+    });
+
+    document.getElementById('btn-carrinho-pdp').addEventListener('click', () => {
+      adicionarItem({nome: nomeProduto, preco: precoPixAtual, img: imgProduto, qtd: quantidade});
+      abrir();
+    });
+
+    function comprarAgora() {
+      adicionarItem({nome: nomeProduto, preco: precoPixAtual, img: imgProduto, qtd: quantidade});
+      abrir();
+    }
+
+    listaCarrinho.addEventListener('click', e => {
+      const b = e.target.closest('[data-acao]');
+      if (!b) return;
+      const i = Number(b.dataset.i);
+      if (b.dataset.acao === 'mais') carrinho[i].qtd++;
+      if (b.dataset.acao === 'menos') { carrinho[i].qtd--; if (carrinho[i].qtd <= 0) carrinho.splice(i, 1); }
+      if (b.dataset.acao === 'remover') carrinho.splice(i, 1);
+      atualizar();
+    });
+
+    function atualizar() {
+      contador.textContent = carrinho.reduce((s, i) => s + i.qtd, 0);
+      if (carrinho.length === 0) {
+        listaCarrinho.innerHTML = `<li class="carrinho-vazio"><span>🛒</span><p>Seu carrinho está vazio</p><small>Adicione produtos para começar</small></li>`;
+      } else {
+        listaCarrinho.innerHTML = carrinho.map((item, i) => `
+          <li class="carrinho-item">
+            <div class="carrinho-item__img"><img src="${item.img}" alt="${item.nome}" onerror="this.style.visibility='hidden'"></div>
+            <div class="carrinho-item__info">
+              <p class="carrinho-item__nome">${item.nome}</p>
+              <span class="carrinho-item__preco">R$ ${fmt(item.preco)}</span>
+              <div class="carrinho-item__qtd">
+                <button data-acao="menos" data-i="${i}">−</button>
+                <span>${item.qtd}</span>
+                <button data-acao="mais" data-i="${i}">+</button>
+              </div>
+            </div>
+            <button class="carrinho-item__remover" data-acao="remover" data-i="${i}" aria-label="Remover">✕</button>
+          </li>`).join('');
+      }
+      campoTotal.textContent = fmt(carrinho.reduce((s, i) => s + i.preco * i.qtd, 0));
+    }
+
+    document.getElementById('form-checkout').addEventListener('submit', e => {
+      e.preventDefault();
+      const msg = document.getElementById('mensagem');
+      if (carrinho.length === 0) { msg.textContent = 'Seu carrinho está vazio!'; return; }
+      const principal = carrinho[0];
+      sessionStorage.setItem('holdderCheckout', JSON.stringify({
+        nome: principal.nome, preco: principal.preco, img: principal.img, qtd: principal.qtd || 1
+      }));
+      location.href = 'checkout.html';
+    });
+
+    atualizarPrecos();
+    atualizar();
+
+    /* ---- Carregar dados do produto a partir da URL ---- */
+    let nomeProduto = 'Smart TV QLED ' + tamanhoAtual + ' 4K UHD';
+    let imgProduto = 'imagens/image_1.png';
+
+    (function carregarDaURL() {
+      const q = new URLSearchParams(location.search);
+      if (!q.get('nome')) return;
+
+      nomeProduto = q.get('nome');
+      imgProduto = q.get('img') || imgProduto;
+      const por = parseFloat(q.get('por')) || precoPixAtual;
+      const de = parseFloat(q.get('de')) || precoCartaoAtual;
+      const nota = q.get('nota') || '';
+
+      precoPixAtual = por;
+      precoCartaoAtual = de;
+      atualizarPrecos();
+
+      document.getElementById('pdp-nome').textContent = nomeProduto;
+      if (nota) document.getElementById('pdp-nota').textContent = '⭐ ' + nota;
+      document.title = 'HOLDDER — ' + nomeProduto;
+
+      const desconto = Math.round((1 - por / de) * 100);
+      if (desconto > 0) document.getElementById('pdp-selo').textContent = '-' + desconto + '% OFF';
+
+      document.getElementById('imagem-principal').src = imgProduto;
+      const thumbs = document.querySelectorAll('.galeria__thumb[data-img]');
+      if (thumbs[0]) {
+        thumbs[0].dataset.img = imgProduto;
+        thumbs[0].querySelector('img').src = imgProduto;
+      }
+      document.querySelectorAll('.video-card img').forEach(v => { v.src = imgProduto; });
+
+      document.getElementById('tamanhos').style.display = 'none';
+      document.getElementById('tamanho-label').style.display = 'none';
+    })();
+
+    /* ---- CHAT AO VIVO ---- */
+    const chatToggle = document.getElementById('holdder-chat-toggle');
+    if (chatToggle) {
+      const chatBox = document.getElementById('holdder-chat-box');
+      const chatMsgs = document.getElementById('holdder-chat-msgs');
+      const chatForm = document.getElementById('holdder-chat-form');
+      const chatInput = document.getElementById('holdder-chat-input');
+      const fecharChat = () => { chatBox.hidden = true; };
+      const addMsg = (texto, tipo) => {
+        const div = document.createElement('div');
+        div.className = 'holdder-chat__msg holdder-chat__msg--' + tipo;
+        div.textContent = texto;
+        chatMsgs.appendChild(div);
+        chatMsgs.scrollTop = chatMsgs.scrollHeight;
+      };
+      const responder = txt => {
+        const t = txt.toLowerCase();
+        if (t.includes('entrega') || t.includes('prazo')) return 'Fazemos entrega expressa que chega amanhã nas capitais. 😊';
+        if (t.includes('pix') || t.includes('pagamento')) return 'No Pix você ganha 10% de desconto; no cartão parcelamos em até 10x sem juros.';
+        if (t.includes('garantia')) return 'Todos os produtos têm 12 meses de garantia oficial. 🛡️';
+        return 'Entendi! Um atendente da HOLDDER vai te responder em instantes.';
+      };
+      chatToggle.addEventListener('click', () => {
+        if (chatBox.hidden) { chatBox.hidden = false; chatInput.focus(); } else { fecharChat(); }
+      });
+      document.getElementById('holdder-chat-fechar').addEventListener('click', fecharChat);
+      chatForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const txt = chatInput.value.trim();
+        if (!txt) return;
+        addMsg(txt, 'user');
+        chatInput.value = '';
+        setTimeout(() => addMsg(responder(txt), 'bot'), 600);
+      });
+    }
+  </script>
+</body>
+</html>
